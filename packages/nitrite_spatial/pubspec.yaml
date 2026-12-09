@@ -3,6 +3,13 @@ description: Nitrite Spatial module provides support for spatial queries. The mo
 version: 3.3.2
 homepage: https://nitrite.dizitart.com/
 repository: https://github.com/nitrite/nitrite-flutter
+documentation: https://nitrite.dizitart.com/flutter-sdk/getting-started/
+topics:
+  - database
+  - nosql
+  - persistence
+  - geospatial
+  - gis
 
 environment:
   sdk: '>=3.5.0 <4.0.0'

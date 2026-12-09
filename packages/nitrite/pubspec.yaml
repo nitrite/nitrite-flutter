@@ -1,8 +1,15 @@
 name: nitrite
-description: An embedded nosql document store for dart/flutter. It supports both in-memory and file based persistent store.
+description: Embedded NoSQL document database for Dart and Flutter, with indexes, full-text search, transactions, and in-memory or file-based storage.
 version: 3.3.2
 homepage: https://nitrite.dizitart.com/
 repository: https://github.com/nitrite/nitrite-flutter
+documentation: https://nitrite.dizitart.com/flutter-sdk/getting-started/
+topics:
+  - database
+  - nosql
+  - persistence
+  - offline-first
+  - storage
 
 environment:
   sdk: '>=3.5.0 <4.0.0'

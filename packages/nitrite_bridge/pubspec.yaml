@@ -3,6 +3,13 @@ description: Inspect a running application's Nitrite database from a desktop cli
 version: 3.3.2
 homepage: https://nitrite.dizitart.com/
 repository: https://github.com/nitrite/nitrite-flutter
+documentation: https://nitrite.dizitart.com/flutter-sdk/getting-started/
+topics:
+  - database
+  - nosql
+  - persistence
+  - debugging
+  - inspector
 
 environment:
   sdk: '>=3.5.0 <4.0.0'
