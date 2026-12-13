@@ -1,3 +1,10 @@
+## 3.4.0
+
+- Switched the storage engine from `hive` 2.2.3 to `hive_ce` 2.25.0, the maintained community fork. The original `hive` package has had no release since 2022.
+- No data migration needed: `hive_ce` reads and writes the same file format. A new test (`test/legacy_hive_format_test.dart`) opens databases written by 3.3.2 on hive 2.2.3, plain and `HiveAesCipher`-encrypted, checks every document plus the unique, non-unique, compound and full-text indexes, then writes and reopens them. The fixture files are in `test/fixtures/hive_2_2_3`.
+- The `HiveModule` API is unchanged, but the Hive types it takes (`HiveCipher`/`HiveAesCipher`, `TypeAdapter`, `CompactionStrategy`, `HiveStorageBackendPreference`) now come from `hive_ce`. If your code imports `package:hive/hive.dart` for these, change it to `package:hive_ce/hive_ce.dart` and replace the `hive` dependency with `hive_ce`. Keeping both packages leaves two different `TypeAdapter` types and your adapters will not compile against `addTypeAdapter`.
+- `storeVersion` now reports `Hive/2.25.0`.
+
 ## 3.3.2
 
 - Rebuilt against nitrite 3.3.2. No functional change in this package.

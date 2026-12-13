@@ -1,3 +1,7 @@
+## 3.4.0
+
+- `GeometryAdapter` now extends `hive_ce`'s `TypeAdapter` instead of `hive`'s, to match `nitrite_hive_adapter` 3.4.0. Use it with `nitrite_hive_adapter` 3.4.0 or later. No change to stored geometry data.
+
 ## 3.3.2
 
 - Rebuilt against nitrite 3.3.2. No functional change in this package.

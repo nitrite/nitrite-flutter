@@ -1,4 +1,4 @@
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive_ce.dart';
 
 /// @nodoc
 class SetAdapter implements TypeAdapter<Set<dynamic>> {

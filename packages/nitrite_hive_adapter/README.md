@@ -1,6 +1,6 @@
 # Nitrite Hive Adapter
 
-Nitrite Hive adapter uses [Hive](https://pub.dev/packages/hive) as a file based storage engine for Nitrite database.
+Nitrite Hive adapter uses [Hive CE](https://pub.dev/packages/hive_ce) (the maintained community fork of Hive) as a file based storage engine for Nitrite database.
 
 ## Getting started
 

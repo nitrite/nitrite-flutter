@@ -1,0 +1,42 @@
+// Writes test/fixtures/hive_2_2_3/{plain,aes} with the hive 2.2.3 based
+// adapter (nitrite_hive_adapter 3.3.2). Kept for reference; the fixture files
+// are committed and read by test/legacy_hive_format_test.dart.
+import 'dart:io';
+
+import 'package:hive/hive.dart';
+import 'package:nitrite/nitrite.dart';
+import 'package:nitrite_hive_adapter/nitrite_hive_adapter.dart';
+
+Future<void> write(String dir, HiveCipher? cipher) async {
+  var d = Directory(dir);
+  if (d.existsSync()) d.deleteSync(recursive: true);
+  var b = HiveModule.withConfig().path(dir).crashRecovery(true);
+  if (cipher != null) b = b.encryptionCipher(cipher);
+  var db = await Nitrite.builder()
+      .loadModule(b.build())
+      .fieldSeparator('.')
+      .openOrCreate(username: 'legacy', password: 'secret');
+  var col = await db.getCollection('people');
+  await col.createIndex(['email'], indexOptions(IndexType.unique));
+  await col.createIndex(['age'], indexOptions(IndexType.nonUnique));
+  await col.createIndex(['bio'], indexOptions(IndexType.fullText));
+  await col.createIndex(['city', 'age'], indexOptions(IndexType.nonUnique));
+  for (var i = 0; i < 50; i++) {
+    await col.insert(createDocument('email', 'user$i@example.com')
+        .put('age', 20 + i % 10)
+        .put('city', i.isEven ? 'Kolkata' : 'Pune')
+        .put('bio', i % 5 == 0 ? 'loves flutter databases' : 'plain text')
+        .put('joined', DateTime.utc(2024, 1, 1 + i))
+        .put('tags', ['t$i', 'x'])
+        .put('address', createDocument('zip', 700000 + i)));
+  }
+  await db.commit();
+  await db.close();
+}
+
+void main() async {
+  await write('test/fixtures/hive_2_2_3/plain', null);
+  await write('test/fixtures/hive_2_2_3/aes',
+      HiveAesCipher(List<int>.generate(32, (i) => i)));
+  print('done');
+}

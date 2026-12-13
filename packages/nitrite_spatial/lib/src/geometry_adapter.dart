@@ -1,5 +1,5 @@
 import 'package:dart_jts/dart_jts.dart';
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive_ce.dart';
 import 'package:nitrite_spatial/nitrite_spatial.dart';
 
 /// @nodoc

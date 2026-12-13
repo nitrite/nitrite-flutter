@@ -1,6 +1,6 @@
 // ignore_for_file: implementation_imports
 
-import 'package:hive/src/hive_impl.dart';
+import 'package:hive_ce/src/hive_impl.dart';
 import 'package:nitrite/src/common/util/object_utils.dart';
 import 'package:nitrite_hive_adapter/src/adapters/datetime_adapter.dart';
 import 'package:nitrite_hive_adapter/src/adapters/dbvalue_adapter.dart';

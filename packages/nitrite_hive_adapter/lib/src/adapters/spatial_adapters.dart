@@ -1,4 +1,4 @@
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive_ce.dart';
 import 'package:nitrite/nitrite.dart';
 
 class SpatialKeyAdapter extends TypeAdapter<SpatialKey> {

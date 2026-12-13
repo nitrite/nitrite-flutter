@@ -2,7 +2,7 @@
 
 import 'dart:collection';
 
-import 'package:hive/hive.dart';
+import 'package:hive_ce/hive_ce.dart';
 import 'package:nitrite/nitrite.dart';
 import 'package:nitrite/src/common/util/splay_tree_extensions.dart';
 import 'package:nitrite_hive_adapter/src/store/hive_store.dart';
