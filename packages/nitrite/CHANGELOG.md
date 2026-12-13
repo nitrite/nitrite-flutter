@@ -1,3 +1,7 @@
+## 3.4.0
+
+- Version aligned with the 3.4.0 release of the Nitrite Flutter packages (`nitrite_hive_adapter` moved to `hive_ce`). No functional change in this package.
+
 ## 3.3.2
 
 - Embedded-field lookup (`doc['address.city']`, and so filters and indexes on nested fields) now descends into plain `Map` values, not just `Document`s. A document holding a nested map put in directly never matched a nested-field filter. (nitrite/nitrite-java#1335)

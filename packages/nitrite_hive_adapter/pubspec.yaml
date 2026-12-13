@@ -9,7 +9,6 @@ topics:
   - nosql
   - persistence
   - hive
-  - hive_ce
   - storage
 
 environment:

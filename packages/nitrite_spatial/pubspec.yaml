@@ -16,7 +16,7 @@ environment:
 
 dependencies:
   dart_jts: ^0.3.0+1
-  nitrite: ^3.3.2
+  nitrite: ^3.4.0
   hive_ce: ^2.25.0
 
 dev_dependencies:

@@ -1,3 +1,7 @@
+## 3.4.0
+
+- Rebuilt against nitrite 3.4.0. Now requires `build` ^5.0.0.
+
 ## 3.3.2
 
 - Rebuilt against nitrite 3.3.2. No functional change in this package.
