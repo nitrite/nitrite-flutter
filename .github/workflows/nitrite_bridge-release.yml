@@ -42,7 +42,7 @@ jobs:
 
       # This action adds a token needed for pub.dev authentication
       - name: Install Dart
-        uses: dart-lang/setup-dart@v1.8.2
+        uses: dart-lang/setup-dart@v1.9.0
         with:
           sdk: stable
 
