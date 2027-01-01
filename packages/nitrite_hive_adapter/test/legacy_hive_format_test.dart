@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:hive_ce/hive_ce.dart';
@@ -31,12 +32,21 @@ Future<Nitrite> _open(String path, HiveCipher? cipher) {
 }
 
 void main() {
-  for (var name in ['plain', 'aes']) {
+  for (var name in ['plain', 'aes', 'aes_app_key']) {
     test('opens a $name db written by hive 2.2.3', () async {
       var dir = _copyFixture(name);
-      var cipher = name == 'aes'
-          ? HiveAesCipher(List<int>.generate(32, (i) => i))
-          : null;
+      HiveCipher? cipher;
+      if (name == 'aes') {
+        cipher = HiveAesCipher(List<int>.generate(32, (i) => i));
+      } else if (name == 'aes_app_key') {
+        // Same path an app takes on upgrade: the key was made by
+        // Hive.generateSecureKey(), kept as a base64 string in secure storage
+        // (key.b64 stands in for it) and decoded on every launch.
+        var stored = File('test/fixtures/hive_2_2_3/aes_app_key/key.b64')
+            .readAsStringSync()
+            .trim();
+        cipher = HiveAesCipher(base64Url.decode(stored));
+      }
       try {
         var db = await _open(dir.path, cipher);
         var col = await db.getCollection('people');
@@ -83,6 +93,29 @@ void main() {
       }
     });
   }
+
+  test('a key that differs by one byte is not read as valid data', () async {
+    var dir = _copyFixture('aes_app_key');
+    try {
+      var stored = File('test/fixtures/hive_2_2_3/aes_app_key/key.b64')
+          .readAsStringSync()
+          .trim();
+      var key = base64Url.decode(stored).toList();
+      key[0] = key[0] ^ 1;
+      Object? err;
+      try {
+        var db = await _open(dir.path, HiveAesCipher(key));
+        var col = await db.getCollection('people');
+        await col.size;
+        await db.close();
+      } catch (e) {
+        err = e;
+      }
+      expect(err, isNotNull);
+    } finally {
+      dir.deleteSync(recursive: true);
+    }
+  });
 
   test('wrong cipher does not silently read the aes fixture', () async {
     var dir = _copyFixture('aes');
