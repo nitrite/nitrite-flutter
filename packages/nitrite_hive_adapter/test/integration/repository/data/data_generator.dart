@@ -51,7 +51,8 @@ obj.Employee generateEmployee(obj.Company? company) {
 obj.Note generateNote() {
   return obj.Note(
     noteId: DateTime.now().millisecondsSinceEpoch + counter++,
-    text: faker.lorem.sentences(random.nextInt(10)).join('. '),
+    // At least one sentence: a text search for an empty note matches nothing.
+    text: faker.lorem.sentences(1 + random.nextInt(9)).join('. '),
   );
 }
 
